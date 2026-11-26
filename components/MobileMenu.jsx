@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 
@@ -9,15 +9,23 @@ import { usePathname } from "next/navigation";
 // a header (z-40: logó + Kapcsolat + X) fölötte marad. Linkre kattintás / Escape / oldalváltás bezárja.
 const STEP = 0.12; // beúszási lépcső (s)
 
+// Szerveren és hidratáláskor false, utána true → a portál csak a kliensen renderel (setState-effect nélkül)
+const noopSubscribe = () => () => {};
+const useMounted = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
+
 export default function MobileMenu({ links, contactHref }) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const menuRef = useRef(null);
   const pathname = usePathname();
   const close = () => setOpen(false);
 
-  useEffect(() => setMounted(true), []);
-  useEffect(() => setOpen(false), [pathname]);
+  // Oldalváltás bezárja: a state igazítása renderben (React-ajánlás effect helyett)
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   // Zárva: inert (nem fókuszálható, Tab nem jut be)
   useEffect(() => {
