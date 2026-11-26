@@ -110,6 +110,23 @@ const manifest = {
       teamId: "team_3e4PonEWGDktxZ3jN5cVjuN8",
       // Valódi konverziók (lib/analytics.js eseménynevei); a többi esemény = érdeklődés.
       conversions: ["Telefonhívás", "Email", "Űrlapküldés"],
+      // Admin SEO „Melyik gomb hoz megkeresést?” előnézet. event = track() neve, place = a mért „hely”
+      // (lib/analytics.js linkPlace; az első a kiemelés kulcsa: data-cta="<event>@<place>"), path = előnézet oldala.
+      // „oldal: /…” = régi / jogi oldali hely-nevek (a mobil menü 2026-11-18 előtt így mérődött).
+      ctaButtons: [
+        // Megkeresés
+        { event: "Telefonhívás", place: ["lábléc", "oldal: /impresszum"], label: "Telefon – lábléc", path: "/", kind: "phone" },
+        { event: "Email", place: ["lábléc", "oldal: /impresszum", "oldal: /adatkezeles"], label: "E-mail – lábléc", path: "/", kind: "email" },
+        { event: "Űrlapküldés", label: "Ajánlatkérő űrlap", path: "/", kind: "form" },
+        // Érdeklődés (nincs a conversions-ben)
+        { event: "Kapcsolat gomb", place: ["fejléc", "mobil menü", "oldal: /", "oldal: /informaciobiztonsagi-felelos"], label: "Kapcsolat – menüsor", path: "/", kind: "other" },
+        { event: "Kapcsolat gomb", place: "hero", label: "Kapcsolat – oldal teteje", path: "/", kind: "other" },
+        { event: "Kapcsolat gomb", place: "szolgáltatások", label: "Kérj ajánlatot – szolgáltatások", path: "/", kind: "quote" },
+        { event: "Kapcsolat gomb", place: "cta", label: "Kérj ajánlatot – IBF oldal", path: "/informaciobiztonsagi-felelos", kind: "quote" },
+        { event: "Kapcsolat gomb", place: "who", label: "Nézzük meg együtt – IBF oldal", path: "/informaciobiztonsagi-felelos", kind: "other" },
+        { event: "Kapcsolat gomb", place: "lábléc", label: "Kapcsolat – lábléc", path: "/", kind: "other" },
+        { event: "LinkedIn", place: "lábléc", label: "LinkedIn – lábléc", path: "/", kind: "social" },
+      ],
     },
   },
   pages: [

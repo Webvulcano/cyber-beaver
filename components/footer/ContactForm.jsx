@@ -204,6 +204,7 @@ export default function ContactForm({ enabled, email }) {
 
       <button
         type="submit"
+        data-cta="Űrlapküldés"
         disabled={pending}
         className="mt-8 w-full cursor-pointer rounded-full bg-lime px-8 py-4 font-semibold text-petrol-deep transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
       >
