@@ -11,7 +11,7 @@ import { SERVICE_PAGES } from "./content/pages";
 // Kulcsok: <oldal>.seo.*, <oldal>.hero.*, <oldal>.<blokk-kulcs>.*, <oldal>.faq.*. A blokk típusa határozza meg a mezőket.
 const text = (key, label, def, maxLength = 90) => ({ key, label, type: "text", maxLength, default: def });
 const area = (key, label, def, maxLength = 600) => ({ key, label, type: "textarea", maxLength, default: def });
-const list = (key, label, itemFields, def) => ({ key, label, type: "list", itemFields, default: def });
+const list = (key, label, itemFields, def, opts = {}) => ({ key, label, type: "list", itemFields, default: def, ...opts });
 const it = (key, label, type = "text", extra = {}) => ({ key, label, type, ...extra });
 
 function blockFields(b) {
@@ -88,7 +88,10 @@ const servicePage = (key, label, page) => ({
       label: "Gyakori kérdések",
       fields: [
         text("title", "Cím", page.faqTitle, 60),
-        list("items", "Kérdések", [it("question", "Kérdés", "text", { maxLength: 140 }), it("answer", "Válasz", "textarea", { maxLength: 900 })], page.faq),
+        list("items", "Kérdések", [it("question", "Kérdés", "text", { maxLength: 140 }), it("answer", "Válasz", "textarea", { maxLength: 900 })], page.faq, {
+          addable: true, // new questions can be added in the admin
+          hideable: true, // questions can be hidden, never deleted
+        }),
       ],
     },
   ],
